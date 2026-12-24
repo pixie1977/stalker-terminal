@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stalker-terminal"
+version = "0.1.0"
+description = "Интерактивный биометрический терминал в стиле sci-fi/horror"
+authors = [{ name = "Stalker Terminal", email = "eugenmac56@gmail.com" }]
+readme = "README.MD"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Development Status :: 4 - Beta",
+    "Framework :: FastAPI",
+]
+dependencies = [
+    "fastapi==0.129.0",
+    "opencv-python==4.10.0.84",
+    "pydantic==2.12.5",
+    "pygame==2.6.1",
+    "python-dotenv==1.2.1",
+    "setuptools==80.3.1",
+    "sounddevice==0.5.2",
+    "uvicorn==0.40.0",
+    "numpy==1.26.4",
+    "face-recognition==1.3.0",
+    "vosk==0.3.45",
+    "torch==2.7.1",
+    "python-multipart",
+    "scipy",
+]
+
+[project.urls]
+Homepage = "https://github.com/eugenmac56/stalker-terminal"
+Repository = "https://github.com/eugenmac56/stalker-terminal"
+
+[project.scripts]
+stalker-terminal = "app.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  \.eggs
+| \.git
+| \.hg
+| \.mypy_cache
+| \.tox
+| \.venv
+| _build
+| buck-out
+| build
+| dist
+)/
+'''
+
+[tool.mypy]
+files = ["app"]
+strict = true
+check_untyped_defs = true
+disallow_any_generics = true
+disallow_untyped_defs = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = "Test*"
+python_functions = "test_*"
+addopts = "-v -x --tb=short"
