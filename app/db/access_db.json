@@ -1,0 +1,18 @@
+{
+    "eugen": {
+        "l2": "Prof. Eugen",
+        "l3": "Access: TOTAL",
+        "l4": "PSI-STATUS: 100%"
+    },
+    "kruglov": {
+        "l2": "Doc. Kruglov",
+        "l3": "Access: LEVEL 2",
+        "l4": "PSI-STATUS: 94%"
+    },
+    "strelok": {
+        "l2": "Subject: STRELOK",
+        "l3": "Access: LOCKED",
+        "l4": "PSI-STATUS: ERROR",
+        "locked": true
+    }
+}

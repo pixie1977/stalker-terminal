@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  tts-server:
+    build: .
+    volumes:
+      - ./app/models:/app/app/models:ro
+      - ./app/content:/app/app/content:ro
+      # PulseAudio socket
+      - /run/user/${UID}/pulse:/run/user/${UID}/pulse
+      - /etc/machine-id:/etc/machine-id:ro
+      - /var/lib/dbus/machine-id:/var/lib/dbus/machine-id:ro
+    devices:
+      - /dev/snd:/dev/snd          # Доступ к звуковой карте
+      - /dev/video0:/dev/video0    # ИСПРАВЛЕНО: Доступ к первой веб-камере для MJPEG
+    env_file:
+      - .env
+    ipc: host
+    security_opt:
+      - label:disable
+    ports:
+      # Рекомендуется использовать синтаксис со значением по умолчанию,
+      # чтобы compose не ругался, если переменная в .env временно отсутствует.
+      - "${ST_PORT:-8080}:${ST_PORT:-8080}"
+    restart: unless-stopped
